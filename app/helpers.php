@@ -15,6 +15,35 @@ if (! function_exists('app_name')) {
     }
 }
 
+if (! function_exists('vite_asset')) {
+    /**
+     * Resolve a Vite build entry (source path) to its hashed public URL.
+     *
+     * Laravel 5.4 has no @vite Blade directive, so views call this helper, which
+     * reads the manifest produced by `yarn build` (vite.config.js).
+     *
+     * @param  string  $entry  Source path, e.g. "resources/assets/js/frontend/app.js"
+     * @return string
+     */
+    function vite_asset($entry)
+    {
+        static $manifest = null;
+
+        if ($manifest === null) {
+            $manifestPath = public_path('build/manifest.json');
+            $manifest = file_exists($manifestPath)
+                ? json_decode(file_get_contents($manifestPath), true)
+                : [];
+        }
+
+        if (! isset($manifest[$entry]['file'])) {
+            throw new \RuntimeException("Vite manifest entry not found: {$entry}. Run `yarn build`.");
+        }
+
+        return asset('build/'.$manifest[$entry]['file']);
+    }
+}
+
 if (! function_exists('access')) {
     /**
      * Access (lol) the Access:: facade as a simple function.

@@ -4,7 +4,9 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-require('../bootstrap');
+import '../bootstrap';
+import '../plugin/sweetalert/sweetalert.min.js';
+import '../plugins.js';
 
 /* globals AdminLTEOptions: false */
 /* globals FastClick: false */

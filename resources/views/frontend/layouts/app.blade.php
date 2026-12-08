@@ -18,11 +18,7 @@
 
 <!-- Check if the language is set to RTL, so apply the RTL layouts -->
     <!-- Otherwise apply the normal LTR layouts -->
-@langRTL
-{{ Html::style(getRtlCss(mix('css/frontend.css'))) }}
-@else
-    {{ Html::style(mix('css/frontend.css')) }}
-@endif
+{{ Html::style(vite_asset('resources/assets/sass/frontend/app.scss')) }}
 
 @yield('after-styles')
 
@@ -46,7 +42,7 @@
 
 <!-- Scripts -->
 @yield('before-scripts')
-{!! Html::script(mix('js/frontend.js')) !!}
+{!! Html::script(vite_asset('resources/assets/js/frontend/app.js')) !!}
 @yield('after-scripts')
 
 @include('includes.partials.ga')

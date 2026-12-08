@@ -13,11 +13,7 @@
 
         <!-- Check if the language is set to RTL, so apply the RTL layouts -->
         <!-- Otherwise apply the normal LTR layouts -->
-        @langRTL
-            {{ Html::style(getRtlCss(mix('css/backend.css'))) }}
-        @else
-            {{ Html::style(mix('css/backend.css')) }}
-        @endif
+        {{ Html::style(vite_asset('resources/assets/sass/backend/app.scss')) }}
 
         @yield('after-styles-end')
 
@@ -67,7 +63,7 @@
 
         <!-- JavaScripts -->
         @yield('before-scripts-end')
-        {{ Html::script(mix('js/backend.js')) }}
+        {{ Html::script(vite_asset('resources/assets/js/backend/app.js')) }}
         @yield('after-scripts-end')
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.11.1/moment-with-locales.min.js"></script>
